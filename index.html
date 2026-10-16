@@ -75,12 +75,14 @@
                 <div class="glass-specular2"></div>
                 
                 <!-- MOBILE HEADER ROW (Sits inside nav, visible only on mobile via CSS) -->
-                <div class="mobile-nav-top mobile-show" style="width: 100%; justify-content: space-between; align-items: center; position: relative; z-index: 5; margin-bottom: 10px;">
-                    <button id="langToggleEsMobile" class="lang-btn" style="padding: 6px 12px;">ES</button>
-                    <div class="logo" style="margin: 0; transform: scale(0.85);">
-                        <img src="logo_transparent.png" alt="Nebula Logo">
+                <div class="mobile-nav-top mobile-show" style="width: 100%; min-width: 0; justify-content: space-between; align-items: center; position: relative; z-index: 5; margin-bottom: 10px;">
+                    <button id="langToggleEsMobile" class="lang-btn" style="padding: 6px 12px; flex-shrink: 0;">ES</button>
+                    <div style="flex: 1; min-width: 0; display: flex; justify-content: center; align-items: center;">
+                        <div class="logo" style="margin: 0;">
+                            <img src="logo_transparent.png" alt="Nebula Logo">
+                        </div>
                     </div>
-                    <button id="langToggleEnMobile" class="lang-btn" style="padding: 6px 12px;">EN</button>
+                    <button id="langToggleEnMobile" class="lang-btn" style="padding: 6px 12px; flex-shrink: 0;">EN</button>
                 </div>
 
                 <ul class="nav-links" style="position: relative; z-index: 5;">
@@ -238,7 +240,7 @@
                     <div class="glass-content contact-content">
                         <div class="contact-wrapper">
                             <!-- LEFT: Terminal decoration -->
-                            <div style="min-width: 200px;">
+                            <div class="contact-terminal-box">
                                 <span class="tag">// initiate_contact</span>
                                 <h3 data-i18n="contact_title" style="font-size: 2rem; margin-bottom: 10px;">Let's Build Something.</h3>
                                 <p style="color: rgba(255,255,255,0.5); font-size: 0.85rem; line-height: 1.6;" data-i18n="contact_desc">Drop a message and we'll architect the solution together.</p>
@@ -250,7 +252,7 @@
                                 </div>
                             </div>
                             <!-- RIGHT: Form -->
-                            <div style="flex: 1; min-width: 280px;">
+                            <div class="contact-form-box">
                                 <div class="contact-form-group">
                                     <label class="contact-form-label" data-i18n="contact_name">Name</label>
                                     <input id="cf-name" type="text" class="contact-input" placeholder="Arturo Maldonado" data-i18n-placeholder="contact_name">

@@ -77,14 +77,16 @@
                 <div class="glass-specular2"></div>
                 
                 <!-- MOBILE HEADER ROW -->
-                <div class="mobile-nav-top mobile-show" style="width: 100%; justify-content: space-between; align-items: center; position: relative; z-index: 5; margin-bottom: 10px;">
-                    <button id="langToggleEsMobile" class="lang-btn" style="padding: 6px 12px;">ES</button>
-                    <div class="logo" style="margin: 0; transform: scale(0.85);">
-                        <a href="index.html" style="display: inline-flex; align-items: center; text-decoration: none;">
-                            <img src="logo_transparent.png" alt="Nebula Logo">
-                        </a>
+                <div class="mobile-nav-top mobile-show" style="width: 100%; min-width: 0; justify-content: space-between; align-items: center; position: relative; z-index: 5; margin-bottom: 10px;">
+                    <button id="langToggleEsMobile" class="lang-btn" style="padding: 6px 12px; flex-shrink: 0;">ES</button>
+                    <div style="flex: 1; min-width: 0; display: flex; justify-content: center; align-items: center;">
+                        <div class="logo" style="margin: 0;">
+                            <a href="index.html" style="display: inline-flex; align-items: center; text-decoration: none;">
+                                <img src="logo_transparent.png" alt="Nebula Logo">
+                            </a>
+                        </div>
                     </div>
-                    <button id="langToggleEnMobile" class="lang-btn" style="padding: 6px 12px;">EN</button>
+                    <button id="langToggleEnMobile" class="lang-btn" style="padding: 6px 12px; flex-shrink: 0;">EN</button>
                 </div>
 
                 <ul class="nav-links" style="position: relative; z-index: 5;">
@@ -143,7 +145,7 @@
                         <div style="width: 100%; margin-bottom: 30px;">
                             <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #c084fc; letter-spacing: 0.1em; margin-bottom: 18px; font-weight: 700;" data-i18n="p1_hazards_title">AMENAZAS ORBITALES EVALUADAS //</p>
                             
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; width: 100%;">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; width: 100%;">
                                 <!-- Hazard 1 -->
                                 <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 20px;">
                                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
@@ -210,7 +212,7 @@
                     <div style="width: 100%;">
                         <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #00dbde; letter-spacing: 0.1em; margin-bottom: 18px; font-weight: 700;" data-i18n="p2_tech_title">ARQUITECTURA CENTRAL Y FUSIÓN //</p>
                         
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; width: 100%;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; width: 100%;">
                             <!-- Core 1 -->
                             <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(0, 219, 222, 0.25); border-radius: 12px; padding: 22px;">
                                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
@@ -266,7 +268,7 @@
                         <div style="width: 100%;">
                             <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #60a5fa; letter-spacing: 0.1em; margin-bottom: 18px; font-weight: 700;" data-i18n="p3_tech_title">COMPONENTES DEL MARCO COMPUTACIONAL //</p>
                             
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; width: 100%;">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; width: 100%;">
                                 <!-- Comp 1 -->
                                 <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 20px;">
                                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">

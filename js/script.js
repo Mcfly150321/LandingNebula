@@ -76,7 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_message: "Message",
             contact_btn: "SEND MESSAGE",
             neon_heading: "SPACE-GRADE SOFTWARE",
-            neon_desc: "Engineered for zero downtime, infinite scalability, and uncompromising security. We build technological foundations that empower continuous commercial growth."
             neon_desc: "Engineered for zero downtime, infinite scalability, and uncompromising security. We build technological foundations that empower continuous commercial growth.",
             nav_projects: "Projects",
             neon_projects_btn: "EXPLORE R&D PROJECTS →",
@@ -151,7 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_message: "Mensaje",
             contact_btn: "ENVIAR MENSAJE",
             neon_heading: "SOFTWARE DE NIVEL ESPACIAL",
-            neon_desc: "Diseñado para cero tiempo de inactividad, escalabilidad infinita y seguridad intransigente. Construimos cimientos tecnológicos que empoderan el crecimiento comercial continuo."
             neon_desc: "Diseñado para cero tiempo de inactividad, escalabilidad infinita y seguridad intransigente. Construimos cimientos tecnológicos que empoderan el crecimiento comercial continuo.",
             nav_projects: "Proyectos",
             neon_projects_btn: "EXPLORAR PROYECTOS I+D →",
@@ -200,7 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    let currentLang = 'es';
     let currentLang = localStorage.getItem('nebula_lang') || 'es';
     const langToggleBtn = document.getElementById('langToggle');
     const langToggleEsBtn = document.getElementById('langToggleEsMobile');
@@ -244,8 +241,6 @@ document.addEventListener('DOMContentLoaded', () => {
         translatePage('en');
     });
 
-    // Idioma por defecto: Español
-    translatePage('es');
     // Inicializar con el idioma seleccionado (por defecto español)
     translatePage(currentLang);
 
@@ -261,17 +256,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // === BACKGROUND SCROLL ZOOM ANIMATION ===
     const bgLayer = document.getElementById('bg-layer');
     if (bgLayer) {
-        window.addEventListener('scroll', () => {
-            const scrollPos = window.scrollY;
+        function updateBgZoom() {
+            const scrollPos = window.scrollY || document.documentElement.scrollTop || 0;
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
             
             if (maxScroll > 0) {
-                const scrollPercent = scrollPos / maxScroll;
-                // Escala desde 1 hasta 1.15 (15% de zoom)
+                const scrollPercent = Math.min(Math.max(scrollPos / maxScroll, 0), 1);
                 const scaleValue = 1 + (scrollPercent * 0.65);
                 bgLayer.style.transform = `scale(${scaleValue})`;
             }
-        });
+        }
+
+        window.addEventListener('scroll', updateBgZoom, { passive: true });
+        window.addEventListener('resize', updateBgZoom, { passive: true });
+        updateBgZoom();
     }
 
 });
