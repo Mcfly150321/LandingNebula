@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <title>Nebula Logo — Pure Vector Color</title>
+  <defs>
+    <clipPath id="clip-silhouette">
+      <path d="M 131.0,636.3 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 592.0,448.0 L 637.5,297.3 A 121.2,121.2 0 0 1 869.5,367.7 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 411.0,548.0 L 363.0,706.7 A 121.2,121.2 0 0 1 131.0,636.3 Z"/>
+    </clipPath>
+    <clipPath id="clip-left-leg">
+      <path d="M 131.0,636.3 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 411.0,548.0 L 363.0,706.7 A 121.2,121.2 0 0 1 131.0,636.3 Z"/>
+    </clipPath>
+    <clipPath id="clip-right-leg">
+      <path d="M 637.5,297.3 A 121.2,121.2 0 0 1 869.5,367.7 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 592.0,448.0 Z"/>
+    </clipPath>
+    <clipPath id="clip-center-ribbon">
+      <path d="M 188.0,448.0 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 592.0,448.0 C 624.0,508.0 666.0,566.0 724.0,586.0 C 766.0,600.0 798.0,584.0 812.0,554.0 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 411.0,548.0 C 374.0,486.0 328.0,449.0 270.0,443.0 C 228.0,439.0 200.0,448.0 188.0,448.0 Z"/>
+    </clipPath>
+
+    <!-- ===== LEFT LEG GRADIENTS (seamless rose-pink top -> luminous pearl-lavender tip) ===== -->
+    <linearGradient id="grad-left-leg-base" x1="175" y1="455" x2="340" y2="755" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7A1CA"/>
+      <stop offset="30%" stop-color="#EC94D4"/>
+      <stop offset="62%" stop-color="#DFC4EB"/>
+      <stop offset="100%" stop-color="#C8C7F0"/>
+    </linearGradient>
+
+    <!-- Soft warm-pink pearl glow along the lower-left outer curve -->
+    <radialGradient id="grad-left-outer-glow" cx="155" cy="645" r="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4D5EB" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#E5BFE8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#E5BFE8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Smooth violet depth shading on the right-inner side of left leg (zero hard edge) -->
+    <radialGradient id="grad-left-leg-shadow" cx="385" cy="535" r="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#754FD4" stop-opacity="0.82"/>
+      <stop offset="42%" stop-color="#9A72E0" stop-opacity="0.54"/>
+      <stop offset="76%" stop-color="#B98BE5" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#B98BE5" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Cool periwinkle tint along lower-right edge of left leg -->
+    <radialGradient id="grad-left-bot-cool" cx="310" cy="755" r="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B6C0F2" stop-opacity="0.78"/>
+      <stop offset="60%" stop-color="#C7C2EE" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7C2EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ===== RIGHT LEG GRADIENTS (soft rose-pearl top -> lavender -> deep cosmic indigo fold) ===== -->
+    <linearGradient id="grad-right-leg-base" x1="820" y1="250" x2="640" y2="570" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAD0E3"/>
+      <stop offset="28%" stop-color="#E0BEE9"/>
+      <stop offset="64%" stop-color="#9B92D8"/>
+      <stop offset="100%" stop-color="#4A54AA"/>
+    </linearGradient>
+
+    <!-- Luminous peach-rose highlight on top-right semicircular cap -->
+    <radialGradient id="grad-tr-pearl" cx="815" cy="285" r="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCD9E8" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#E6C3E9" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#E6C3E9" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Smooth indigo shadow right inside the top-right notch & crease (zero hard edge) -->
+    <radialGradient id="grad-right-leg-shadow" cx="622" cy="488" r="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#29347D" stop-opacity="0.86"/>
+      <stop offset="44%" stop-color="#4953A8" stop-opacity="0.52"/>
+      <stop offset="78%" stop-color="#7C7EC8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#7C7EC8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ===== CENTER RIBBON GRADIENTS (iridescent silk flow across N) ===== -->
+    <linearGradient id="grad-ribbon-base" x1="215" y1="365" x2="735" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F9A6CC"/>
+      <stop offset="22%" stop-color="#EAB5E7"/>
+      <stop offset="46%" stop-color="#C3B7F4"/>
+      <stop offset="74%" stop-color="#A88BE8"/>
+      <stop offset="100%" stop-color="#5863E6"/>
+    </linearGradient>
+
+    <!-- Warm rose-pink silk bloom along left arch (matches left-leg top seamlessly!) -->
+    <radialGradient id="grad-arch-rose" cx="252" cy="408" r="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDAAC9" stop-opacity="0.95"/>
+      <stop offset="46%" stop-color="#F7A3D0" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#E8B0E6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bright cool sky-periwinkle crest along top-right of arch -->
+    <radialGradient id="grad-arch-sky" cx="465" cy="348" r="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B5C5FA" stop-opacity="0.86"/>
+      <stop offset="55%" stop-color="#C1B7F2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#C1B7F2" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Luminous orchid-pink glow on bottom-left curve of bottom-right trough -->
+    <radialGradient id="grad-trough-rose" cx="552" cy="708" r="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EF9AD9" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#C988E2" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#9A7BE2" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Electric cosmic periwinkle-cobalt bloom inside lower-right fold curve -->
+    <radialGradient id="grad-trough-cobalt" cx="705" cy="642" r="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#515CE8" stop-opacity="0.92"/>
+      <stop offset="52%" stop-color="#7072E8" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#8C83E6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft periwinkle bridge blending right edge of ribbon into right leg -->
+    <radialGradient id="grad-right-bridge" cx="782" cy="560" r="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9B96DF" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#8482DF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8482DF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  
+
+  <g id="nebula-mark" clip-path="url(#clip-silhouette)">
+    <!-- LAYER 1: Left Leg (behind front fold) -->
+    <g id="left-leg" clip-path="url(#clip-left-leg)">
+      <path d="M 131.0,636.3 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 411.0,548.0 L 363.0,706.7 A 121.2,121.2 0 0 1 131.0,636.3 Z" fill="url(#grad-left-leg-base)"/>
+      <path d="M 131.0,636.3 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 411.0,548.0 L 363.0,706.7 A 121.2,121.2 0 0 1 131.0,636.3 Z" fill="url(#grad-left-outer-glow)"/>
+      <path d="M 131.0,636.3 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 411.0,548.0 L 363.0,706.7 A 121.2,121.2 0 0 1 131.0,636.3 Z" fill="url(#grad-left-bot-cool)"/>
+      <path d="M 131.0,636.3 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 411.0,548.0 L 363.0,706.7 A 121.2,121.2 0 0 1 131.0,636.3 Z" fill="url(#grad-left-leg-shadow)"/>
+    </g>
+
+    <!-- LAYER 2: Right Leg (behind front fold) -->
+    <g id="right-leg" clip-path="url(#clip-right-leg)">
+      <path d="M 637.5,297.3 A 121.2,121.2 0 0 1 869.5,367.7 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 592.0,448.0 Z" fill="url(#grad-right-leg-base)"/>
+      <path d="M 637.5,297.3 A 121.2,121.2 0 0 1 869.5,367.7 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 592.0,448.0 Z" fill="url(#grad-tr-pearl)"/>
+      <path d="M 637.5,297.3 A 121.2,121.2 0 0 1 869.5,367.7 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 592.0,448.0 Z" fill="url(#grad-right-leg-shadow)"/>
+    </g>
+
+    <!-- LAYER 3: Center Folded Ribbon (sweeping smoothly in front) -->
+    <g id="center-ribbon" clip-path="url(#clip-center-ribbon)">
+      <path d="M 188.0,448.0 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 592.0,448.0 C 624.0,508.0 666.0,566.0 724.0,586.0 C 766.0,600.0 798.0,584.0 812.0,554.0 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 411.0,548.0 C 374.0,486.0 328.0,449.0 270.0,443.0 C 228.0,439.0 200.0,448.0 188.0,448.0 Z" fill="url(#grad-ribbon-base)"/>
+      <path d="M 188.0,448.0 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 592.0,448.0 C 624.0,508.0 666.0,566.0 724.0,586.0 C 766.0,600.0 798.0,584.0 812.0,554.0 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 411.0,548.0 C 374.0,486.0 328.0,449.0 270.0,443.0 C 228.0,439.0 200.0,448.0 188.0,448.0 Z" fill="url(#grad-arch-rose)"/>
+      <path d="M 188.0,448.0 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 592.0,448.0 C 624.0,508.0 666.0,566.0 724.0,586.0 C 766.0,600.0 798.0,584.0 812.0,554.0 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 411.0,548.0 C 374.0,486.0 328.0,449.0 270.0,443.0 C 228.0,439.0 200.0,448.0 188.0,448.0 Z" fill="url(#grad-arch-sky)"/>
+      <path d="M 188.0,448.0 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 592.0,448.0 C 624.0,508.0 666.0,566.0 724.0,586.0 C 766.0,600.0 798.0,584.0 812.0,554.0 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 411.0,548.0 C 374.0,486.0 328.0,449.0 270.0,443.0 C 228.0,439.0 200.0,448.0 188.0,448.0 Z" fill="url(#grad-trough-rose)"/>
+      <path d="M 188.0,448.0 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 592.0,448.0 C 624.0,508.0 666.0,566.0 724.0,586.0 C 766.0,600.0 798.0,584.0 812.0,554.0 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 411.0,548.0 C 374.0,486.0 328.0,449.0 270.0,443.0 C 228.0,439.0 200.0,448.0 188.0,448.0 Z" fill="url(#grad-trough-cobalt)"/>
+      <path d="M 188.0,448.0 L 208.0,383.0 C 226.0,295.0 284.0,241.5 372.0,241.5 C 446.0,241.5 496.0,283.0 536.0,353.0 L 592.0,448.0 C 624.0,508.0 666.0,566.0 724.0,586.0 C 766.0,600.0 798.0,584.0 812.0,554.0 L 788.0,638.0 C 768.0,726.0 712.0,775.6 633.0,775.6 C 560.0,775.6 508.0,728.0 472.0,658.0 L 411.0,548.0 C 374.0,486.0 328.0,449.0 270.0,443.0 C 228.0,439.0 200.0,448.0 188.0,448.0 Z" fill="url(#grad-right-bridge)"/>
+    </g>
+  </g>
+</svg>
