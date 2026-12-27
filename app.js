@@ -780,6 +780,7 @@
     const targetKey = views[nextView] ? nextView : 'home';
     const viewChanged = targetKey !== activeView;
     activeView = targetKey;
+    if (targetKey !== 'home' && !heroSettled) settleHeroStamp();
 
     Object.entries(views).forEach(([k, pane]) => {
       if (!pane) return;
@@ -923,6 +924,8 @@
   let lockedW = 0;
   let lockedH = 0;
   let cachedRibbonGrads = [];
+  let cachedWashLight = null;
+  let cachedWashDark = null;
   let cachedSpan = 0;
 
   function buildCachedGradients(w, h) {
@@ -938,6 +941,17 @@
       rg.addColorStop(1, `rgba(79,96,196,${a})`);
       cachedRibbonGrads.push(rg);
     }
+
+    const rad = Math.max(w, h) * 0.72;
+    cachedWashLight = ctx.createRadialGradient(w * 0.32, h * 0.36, 10, w * 0.5, h * 0.5, rad);
+    cachedWashLight.addColorStop(0, 'rgba(192,143,177,0.16)');
+    cachedWashLight.addColorStop(0.5, 'rgba(142,122,185,0.088)');
+    cachedWashLight.addColorStop(1, 'rgba(79,96,196,0)');
+
+    cachedWashDark = ctx.createRadialGradient(w * 0.32, h * 0.36, 10, w * 0.5, h * 0.5, rad);
+    cachedWashDark.addColorStop(0, 'rgba(192,143,177,0.06)');
+    cachedWashDark.addColorStop(0.5, 'rgba(142,122,185,0.033)');
+    cachedWashDark.addColorStop(1, 'rgba(79,96,196,0)');
   }
 
   function fitCanvas() {
@@ -963,6 +977,12 @@
     return { w: lockedW, h: lockedH };
   }
 
+  // Sequenced Hero -> Ribbon intro (prevents frame-0 GPU contention on mobile & Fire TV Stick)
+  let ribbonStarted = reduceMotion;
+  let ribbonIntroStart = 0;
+  let lastCanvasDraw = 0;
+  const minCanvasInterval = isCoarsePointer ? 33 : 0; // ~30fps on phones/TV (half GPU/blur load, identical smoothness)
+
   function renderWorld(t) {
     if (!canvas || !ctx) return;
     if (!lockedW || !lockedH) fitCanvas();
@@ -984,37 +1004,37 @@
     ctx.fillStyle = `rgb(${br},${bg},${bb})`;
     ctx.fillRect(0, 0, w, h);
 
-    const washAlpha = lerp(0.16, 0.06, cur.dark);
-    const g = ctx.createRadialGradient(
-      w * (0.3 + (px - 0.5) * 0.08),
-      h * (0.35 + (py - 0.5) * 0.08),
-      10,
-      w * 0.5,
-      h * 0.5,
-      Math.max(w, h) * 0.72
-    );
-    g.addColorStop(0, `rgba(192,143,177,${washAlpha})`);
-    g.addColorStop(0.5, `rgba(142,122,185,${washAlpha * 0.55})`);
-    g.addColorStop(1, 'rgba(79,96,196,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
+    if (cachedWashLight && cachedWashDark) {
+      ctx.fillStyle = cur.dark > 0.5 ? cachedWashDark : cachedWashLight;
+      ctx.fillRect(0, 0, w, h);
+    }
 
-    const cx = w * 0.5 + (px - 0.5) * 18;
-    const cy = h * (0.5 + cur.yOff) + (py - 0.5) * 12;
+    // Wait until Hero Cuño settles before blooming the living ribbon
+    if (!ribbonStarted) return;
+
+    let introFade = 1;
+    if (!reduceMotion && ribbonIntroStart) {
+      const u = Math.min(1, Math.max(0, (t - ribbonIntroStart) / 720));
+      introFade = 1 - Math.pow(1 - u, 3);
+    }
+
+    const cx = w * 0.5 + (isCoarsePointer ? 0 : (px - 0.5) * 18);
+    const cy = h * (0.5 + cur.yOff) + (isCoarsePointer ? 0 : (py - 0.5) * 12);
     const span = cachedSpan || Math.min(w * 0.62, 740);
     const baseAmp = Math.min(h * 0.28, 225) * cur.amp;
 
     ctx.save();
-    ctx.globalAlpha = cur.alpha;
+    ctx.globalAlpha = cur.alpha * introFade;
     ctx.lineCap = 'round';
+    const steps = 28;
     for (let i = 0; i < STRANDS; i++) {
       const f = i / (STRANDS - 1);
       const shift = (f - 0.5) * cur.spread;
 
       ctx.beginPath();
       const phase = t * 0.00038 + f * 0.34;
-      for (let s = 0; s <= 28; s++) {
-        const u = s / 28;
+      for (let s = 0; s <= steps; s++) {
+        const u = s / steps;
         const x = cx - span * 1.2 + u * span * 2.4;
         const y = cy
           + (u - 0.5) * h * cur.tilt
@@ -1038,12 +1058,25 @@
 
   let rafId = 0;
   function tick(t) {
-    if (!document.hidden) renderWorld(t);
-    if (!reduceMotion) rafId = requestAnimationFrame(tick);
+    if (!document.hidden && (minCanvasInterval === 0 || t - lastCanvasDraw >= minCanvasInterval)) {
+      lastCanvasDraw = t;
+      renderWorld(t);
+    }
+    if (!reduceMotion && ribbonStarted) rafId = requestAnimationFrame(tick);
+  }
+  function startLivingRibbon() {
+    if (ribbonStarted) return;
+    ribbonStarted = true;
+    ribbonIntroStart = performance.now();
+    if (!document.hidden && !reduceMotion && !rafId) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      renderWorld(ribbonIntroStart);
+    }
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    else if (!document.hidden && !reduceMotion && !rafId) rafId = requestAnimationFrame(tick);
+    else if (!document.hidden && !reduceMotion && ribbonStarted && !rafId) rafId = requestAnimationFrame(tick);
   });
 
   /* === PAUSE OFFSCREEN LIQUID PRISM BORDER REPAINTS (60fps HERO & SCROLL) === */
@@ -1054,18 +1087,40 @@
     document.querySelectorAll('.frosted-plane').forEach((el) => ioFrosted.observe(el));
   }
 
-  /* === ONE-TIME HERO CUÑO SETTLE LOCK (NEVER REPLAYS ON VIEW SWITCH) === */
+  /* === SEQUENCED HERO CUÑO SETTLE -> STRIP SVG FILTER -> BLOOM LIVING RIBBON === */
   const heroMarkStage = document.getElementById('heroMarkStage');
-  if (heroMarkStage) {
-    if (reduceMotion) {
+  let heroSettled = false;
+  function settleHeroStamp() {
+    if (heroSettled) return;
+    heroSettled = true;
+    if (heroMarkStage) {
       heroMarkStage.classList.add('is-settled');
-    } else {
-      setTimeout(() => heroMarkStage.classList.add('is-settled'), 1320);
+      // Physically remove SVG filter + deboss layer from DOM so ZERO SVG filters remain alive
+      heroMarkStage.querySelector('.hm-deboss')?.remove();
+      document.getElementById('hm-deboss-fx')?.remove();
     }
+    startLivingRibbon();
+  }
+
+  if (heroMarkStage && !reduceMotion && (!window.location.hash || window.location.hash === '#inicio')) {
+    const svgEl = heroMarkStage.querySelector('.hero-mark-svg');
+    const onHeroStampEnd = (e) => {
+      if (e.target === svgEl && e.animationName === 'heroCunoSpring') {
+        svgEl.removeEventListener('animationend', onHeroStampEnd);
+        settleHeroStamp();
+      }
+    };
+    svgEl?.addEventListener('animationend', onHeroStampEnd);
+    // Safety fallback if opened in background tab where CSS animations pause
+    setTimeout(settleHeroStamp, 1380);
+  } else {
+    settleHeroStamp();
   }
 
   /* === BOOT === */
   applyLang(lang);
   routeFromHash();
-  tick(0);
+  // Paint ONE clean static background frame while Hero Cuño animates; ribbon starts right on animationend!
+  renderWorld(0);
+  if (ribbonStarted && !reduceMotion && !rafId) rafId = requestAnimationFrame(tick);
 })();

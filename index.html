@@ -120,16 +120,16 @@
                   <stop offset="0%" stop-color="#4A54DF" stop-opacity="0.90"/><stop offset="52%" stop-color="#6A73E6" stop-opacity="0.45"/><stop offset="100%" stop-color="#8C90E8" stop-opacity="0"/>
                 </radialGradient>
 
-                <!-- Static GPU-cached Deboss / Cuño filter (pressed INWARD with inner top-left shadow & bottom-right lip) -->
-                <filter id="hm-deboss-fx" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="1200">
+                <!-- Static GPU-cached Deboss / Cuño filter (tight bounding box = 65% fewer pixels; removed from DOM on settle) -->
+                <filter id="hm-deboss-fx" filterUnits="userSpaceOnUse" x="90" y="200" width="820" height="620">
                   <feComponentTransfer in="SourceAlpha" result="invAlpha"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
-                  <feGaussianBlur in="invAlpha" stdDeviation="16" result="blurDark"/>
-                  <feOffset in="blurDark" dx="15" dy="17" result="offDark"/>
+                  <feGaussianBlur in="invAlpha" stdDeviation="12" result="blurDark"/>
+                  <feOffset in="blurDark" dx="13" dy="15" result="offDark"/>
                   <feFlood flood-color="#47407c" flood-opacity="0.52" result="floodDark"/>
                   <feComposite in="floodDark" in2="offDark" operator="in" result="inDark"/>
                   <feComposite in="inDark" in2="SourceAlpha" operator="in" result="innerShadowDark"/>
-                  <feGaussianBlur in="invAlpha" stdDeviation="10" result="blurLight"/>
-                  <feOffset in="blurLight" dx="-10" dy="-12" result="offLight"/>
+                  <feGaussianBlur in="invAlpha" stdDeviation="8" result="blurLight"/>
+                  <feOffset in="blurLight" dx="-9" dy="-10" result="offLight"/>
                   <feFlood flood-color="#ffffff" flood-opacity="0.96" result="floodLight"/>
                   <feComposite in="floodLight" in2="offLight" operator="in" result="inLight"/>
                   <feComposite in="inLight" in2="SourceAlpha" operator="in" result="innerShadowLight"/>

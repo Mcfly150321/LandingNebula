@@ -77,7 +77,7 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
-/* === SINGLE CONTINUOUS FIXED WORLD CANVAS (100lvh prevents Chrome mobile URL-bar jump) === */
+/* === SINGLE CONTINUOUS FIXED WORLD CANVAS (isolated GPU layer, zero Hero invalidation) === */
 .world-canvas {
   position: fixed;
   top: 0;
@@ -88,6 +88,8 @@ a:focus-visible, button:focus-visible {
   z-index: 0;
   pointer-events: none;
   display: block;
+  contain: strict;
+  transform: translateZ(0);
 }
 
 .scroll-axis {
@@ -1073,11 +1075,17 @@ body.in-dark .lang-btn, body.in-dark .menu-btn {
   .oe-meta { flex-direction: row; align-items: center; gap: 12px; }
 }
 
+@media (max-width: 820px), (pointer: coarse) {
+  .glass-nav { backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%); }
+  .pearl-switcher { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .frosted-plane { backdrop-filter: blur(10px) saturate(135%); -webkit-backdrop-filter: blur(10px) saturate(135%); }
+  .hm-color-group { filter: drop-shadow(0 8px 14px rgba(132, 114, 232, 0.20)); }
+}
+
 @media (max-width: 780px) {
   .container { padding-inline: 20px; }
   .chapter { padding: 92px 0; }
   .sub-hero { padding: 108px 0 48px; }
-  .frosted-plane { backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%); }
   .nav-shell.is-island .glass-nav { width: auto; gap: 14px; }
   .menu-btn { display: inline-flex; }
   .nav-links {
