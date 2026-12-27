@@ -280,6 +280,7 @@ body.in-dark .lang-btn, body.in-dark .menu-btn {
 #hRight::after { animation-duration: 12.5s; animation-direction: reverse; }
 .sys-experience::after { animation-duration: 13s; }
 .contact-plane::after, .cta-banner::after { animation-duration: 14s; }
+.sys-news-row::after { animation-duration: 13s; }
 .pillar-plane:nth-child(2)::after { animation-duration: 12s; animation-direction: reverse; }
 .pillar-plane:nth-child(3)::after { animation-duration: 13.5s; }
 
@@ -855,6 +856,71 @@ body.in-dark .lang-btn, body.in-dark .menu-btn {
   line-height: 1.64;
 }
 
+.head-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.division-jump-soft {
+  color: var(--muted);
+  border-bottom-color: rgba(82, 85, 116, 0.28);
+}
+.division-jump-soft:hover { color: var(--indigo); border-bottom-color: var(--indigo); }
+
+/* === SYSTEMS NEWS & OFFICIAL STATEMENTS LIST === */
+.sys-news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sys-news-row {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 34px;
+  border-radius: 26px;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+.sys-news-row:hover { transform: translateY(-2px); }
+.snr-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--soft);
+}
+.snr-badge {
+  width: fit-content;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(79, 96, 196, 0.10);
+  color: var(--cobalt);
+}
+.snr-main h3 {
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.26;
+  margin-bottom: 6px;
+}
+.snr-main p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.56;
+}
+.snr-cta {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--indigo);
+  white-space: nowrap;
+}
+
 .cta-banner {
   padding: 44px 42px;
   display: flex;
@@ -1089,7 +1155,8 @@ body.in-dark .lang-btn, body.in-dark .menu-btn {
 
 /* === RESPONSIVE === */
 @media (max-width: 960px) {
-  .horizons-pair, .manifesto-triad, .sys-exp-body, .orbit-entry, .contact-plane, .sub-pillars { grid-template-columns: 1fr; }
+  .horizons-pair, .manifesto-triad, .sys-exp-body, .orbit-entry, .contact-plane, .sub-pillars, .sys-news-row { grid-template-columns: 1fr; }
+  .sys-news-row { gap: 14px; padding: 24px 22px; }
   .orbit-entry { gap: 12px; padding: 38px 0; }
   .oe-meta { flex-direction: row; align-items: center; gap: 12px; }
 }
