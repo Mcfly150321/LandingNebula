@@ -136,6 +136,7 @@
       c_lead: 'Transformación digital y software empresarial con <strong>Nebula&nbsp;|&nbsp;Systems</strong>, o colaboración institucional y científica con <strong>Nebula&nbsp;|&nbsp;Research</strong>.',
       btn_copy: 'Copiar',
       btn_copied: 'Copiado',
+      email_alt_tag: 'Alterno',
       btn_wa: 'Escribir por WhatsApp ↗',
       f_name: 'Nombre o institución',
       f_name_ph: 'Su nombre o empresa',
@@ -271,6 +272,7 @@
       c_lead: 'Enterprise software and digitalization with <strong>Nebula&nbsp;|&nbsp;Systems</strong>, or institutional and scientific collaboration with <strong>Nebula&nbsp;|&nbsp;Research</strong>.',
       btn_copy: 'Copy',
       btn_copied: 'Copied',
+      email_alt_tag: 'Backup',
       btn_wa: 'Message on WhatsApp ↗',
       f_name: 'Name or organization',
       f_name_ph: 'Your name or company',
@@ -587,13 +589,15 @@
   /* =========================================================
      6. COPY & CONTACT FORM (WITH FALLBACK COPY)
      ========================================================= */
-  const copyBtn = document.getElementById('copyEmail');
-  copyBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('info@nebulasd.solutions');
-      copyBtn.textContent = i18n[lang].btn_copied;
-      setTimeout(() => { copyBtn.textContent = i18n[lang].btn_copy; }, 1700);
-    } catch { /* noop */ }
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail || 'info@nebulasd.solutions';
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.textContent = i18n[lang].btn_copied;
+        setTimeout(() => { btn.textContent = i18n[lang].btn_copy; }, 1700);
+      } catch { /* noop */ }
+    });
   });
 
   let lastPreparedText = '';
@@ -604,13 +608,13 @@
     const s = document.getElementById('cf-subject')?.value.trim() || 'Consulta · Nebula';
     const m = document.getElementById('cf-message')?.value.trim() || '';
     const body = n ? `${n}\n\n${m}` : m;
-    lastPreparedText = `Para: info@nebulasd.solutions\nAsunto: ${s}\n\n${body}`;
+    lastPreparedText = `Para: info@nebulasd.solutions\nCC: 20arturomaldonado@gmail.com\nAsunto: ${s}\n\n${body}`;
     document.getElementById('formNote').textContent = i18n[lang].f_ok;
     if (copyFormBtn) {
       copyFormBtn.hidden = false;
       copyFormBtn.textContent = i18n[lang].f_copy_msg;
     }
-    window.location.href = `mailto:info@nebulasd.solutions?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:info@nebulasd.solutions?cc=20arturomaldonado@gmail.com&subject=${encodeURIComponent(s)}&body=${encodeURIComponent(body)}`;
   });
   copyFormBtn?.addEventListener('click', async () => {
     if (!lastPreparedText) return;

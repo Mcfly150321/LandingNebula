@@ -901,10 +901,29 @@ body.in-dark .lang-btn, body.in-dark .menu-btn {
 
 .email-pill {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  width: fit-content; padding: 9px 10px 9px 20px; border-radius: 999px;
+  width: fit-content; max-width: 100%; padding: 9px 10px 9px 20px; border-radius: 999px;
   background: rgba(255, 255, 255, 0.9); box-shadow: 0 8px 22px rgba(48, 44, 102, 0.06);
 }
-.email-pill a { font-weight: 500; font-size: 1rem; }
+.email-pill a { font-weight: 500; font-size: 1rem; overflow-wrap: anywhere; }
+.email-pill-alt {
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid rgba(22, 24, 46, 0.08);
+  box-shadow: none;
+  padding: 7px 9px 7px 14px;
+  gap: 8px;
+}
+.email-pill-alt a { font-size: 0.88rem; font-weight: 400; color: var(--muted); }
+.email-pill-alt a:hover { color: var(--ink); }
+.email-alt-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(22, 24, 46, 0.05);
+}
 .copy-btn { border: 0; background: #F4F2FA; color: var(--ink); font-size: 0.78rem; font-weight: 500; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
 .copy-btn:active { transform: scale(0.95); }
 .wa-link { width: fit-content; font-size: 0.94rem; font-weight: 500; color: #15803d; border-bottom: 1px solid rgba(21, 128, 61, 0.34); padding-bottom: 2px; }
@@ -1135,6 +1154,8 @@ body.in-dark .lang-btn, body.in-dark .menu-btn {
   .axis-lockup { font-size: clamp(2.1rem, 10.6vw, 3.6rem); gap: 10px; }
   .axis-bar { height: clamp(1.9rem, 9.2vw, 3.2rem); }
   .h-plane, .sys-experience, .contact-plane, .cta-banner, .pillar-plane { padding: 28px 22px; }
+  .email-pill-alt { border-radius: 18px; padding: 9px 12px; gap: 6px 10px; }
+  .email-pill-alt a { font-size: 0.82rem; }
   .sc-stats { grid-template-columns: 1fr; }
   .hero-actions .btn-indigo { width: 100%; }
   .modal-panel { padding: 22px 18px; }
