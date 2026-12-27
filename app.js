@@ -652,7 +652,7 @@
   const DARK_BG = [0, 0, 0];
 
   const sceneTargets = [
-    { dark: 0, amp: 1.0,  freq: 1.85, spread: 68,  tilt: 0.0,   yOff: 0.0,  alpha: 1.0  }, // 0 Hero
+    { dark: 0, amp: 1.0,  freq: 1.85, spread: 68,  tilt: 0.0,   yOff: 0.0,  alpha: 1.0  }, // 0 Hero (ribbon passes cleanly behind the carved cuño)
     { dark: 0, amp: 0.65, freq: 1.4,  spread: 135, tilt: 0.12,  yOff: 0.0,  alpha: 0.92 }, // 1 Horizons / Pillars
     { dark: 1, amp: 0.28, freq: 1.0,  spread: 42,  tilt: -0.03, yOff: 0.28, alpha: 0.42 }, // 2 Manifesto (#000000)
     { dark: 0, amp: 0.18, freq: 1.2,  spread: 92,  tilt: 0.0,   yOff: 0.0,  alpha: 0.85 }, // 3 Systems
@@ -902,7 +902,10 @@
 
   let sRaf = 0;
   window.addEventListener('scroll', () => { if (!sRaf) sRaf = requestAnimationFrame(() => { sRaf = 0; updateScrollState(); }); }, { passive: true });
-  window.addEventListener('resize', () => { if (!sRaf) sRaf = requestAnimationFrame(() => { sRaf = 0; updateScrollState(); }); }, { passive: true });
+  window.addEventListener('resize', () => {
+    fitCanvas();
+    if (!sRaf) sRaf = requestAnimationFrame(() => { sRaf = 0; updateScrollState(); });
+  }, { passive: true });
 
   /* =========================================================
      8. SINGLE CONTINUOUS WORLD CANVAS (Living N-ribbon)
@@ -962,7 +965,9 @@
 
   function renderWorld(t) {
     if (!canvas || !ctx) return;
-    const { w, h } = fitCanvas();
+    if (!lockedW || !lockedH) fitCanvas();
+    const w = lockedW, h = lockedH;
+    if (!w || !h) return;
 
     const k = reduceMotion ? 1 : 0.075;
     cur.dark = lerp(cur.dark, targetScene.dark, k);
@@ -1040,6 +1045,24 @@
     if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     else if (!document.hidden && !reduceMotion && !rafId) rafId = requestAnimationFrame(tick);
   });
+
+  /* === PAUSE OFFSCREEN LIQUID PRISM BORDER REPAINTS (60fps HERO & SCROLL) === */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const ioFrosted = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('is-in-view', e.isIntersecting));
+    }, { rootMargin: '80px 0px' });
+    document.querySelectorAll('.frosted-plane').forEach((el) => ioFrosted.observe(el));
+  }
+
+  /* === ONE-TIME HERO CUÑO SETTLE LOCK (NEVER REPLAYS ON VIEW SWITCH) === */
+  const heroMarkStage = document.getElementById('heroMarkStage');
+  if (heroMarkStage) {
+    if (reduceMotion) {
+      heroMarkStage.classList.add('is-settled');
+    } else {
+      setTimeout(() => heroMarkStage.classList.add('is-settled'), 1320);
+    }
+  }
 
   /* === BOOT === */
   applyLang(lang);
