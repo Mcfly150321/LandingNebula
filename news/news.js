@@ -131,7 +131,10 @@
     'ci_s2_l1', 'ci_s2_l2', 'ci_s2_l3', 'ci_s3_l1', 'ci_s3_l2'
   ]);
 
-  function applyLang(next) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE_IN_OUT = 'cubic-bezier(0.76, 0, 0.24, 1)';
+
+  function applyLang(next, animateBtn = false) {
     lang = dict[next] ? next : 'es';
     localStorage.setItem('nebula_p8_lang', lang);
     document.documentElement.lang = lang;
@@ -143,14 +146,22 @@
       else el.textContent = val;
     });
     const lw = document.getElementById('langWord');
-    if (lw) lw.textContent = lang === 'es' ? 'EN' : 'ES';
+    if (lw) {
+      lw.textContent = lang === 'es' ? 'EN' : 'ES';
+      if (animateBtn && !reduceMotion && lw.animate) {
+        lw.animate(
+          [{ transform: 'translate3d(0, 115%, 0)', opacity: 0 }, { transform: 'translate3d(0, 0, 0)', opacity: 1 }],
+          { duration: 240, easing: EASE_IN_OUT }
+        );
+      }
+    }
   }
 
   document.getElementById('langToggle')?.addEventListener('click', () => {
-    applyLang(lang === 'es' ? 'en' : 'es');
+    applyLang(lang === 'es' ? 'en' : 'es', true);
   });
 
-  // Category filter on /news/
+  // Category filter on /news/ with smooth micro-entrance
   const filterBtns = document.querySelectorAll('[data-filter]');
   const cards = document.querySelectorAll('.news-card[data-cat]');
   const emptyBox = document.getElementById('newsEmpty');
@@ -163,9 +174,25 @@
       cards.forEach((c) => {
         const show = cat === 'all' || c.dataset.cat === cat;
         c.hidden = !show;
-        if (show) visible++;
+        if (show) {
+          visible++;
+          if (!reduceMotion && c.animate) {
+            c.animate(
+              [{ opacity: 0, transform: 'translate3d(0, 12px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+              { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+          }
+        }
       });
-      if (emptyBox) emptyBox.hidden = visible > 0;
+      if (emptyBox) {
+        emptyBox.hidden = visible > 0;
+        if (visible === 0 && !reduceMotion && emptyBox.animate) {
+          emptyBox.animate(
+            [{ opacity: 0, transform: 'translate3d(0, 10px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+            { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+        }
+      }
     });
   });
 
@@ -180,13 +207,144 @@
     } catch { /* noop */ }
   });
 
-  // Pause offscreen prism border animations (60fps + zero wasted mobile GPU)
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Scroll reading progress axis
+  const scrollAxis = document.getElementById('scrollAxis');
+  if (scrollAxis) {
+    let sRaf = 0;
+    const syncAxis = () => {
+      sRaf = 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollAxis.style.transform = `scaleX(${Math.min(Math.max(window.scrollY / max, 0), 1)})`;
+    };
+    window.addEventListener('scroll', () => { if (!sRaf) sRaf = requestAnimationFrame(syncAxis); }, { passive: true });
+    syncAxis();
+  }
+
+  // Masked baseline + stagger reveals
   if (!reduceMotion && 'IntersectionObserver' in window) {
+    const ioReveal = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -16px 0px' });
+    document.querySelectorAll('.reveal, .mask-reveal').forEach((el) => ioReveal.observe(el));
+
     const ioPrism = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle('is-in-view', e.isIntersecting));
     }, { rootMargin: '80px 0px' });
     document.querySelectorAll('.prism-card').forEach((el) => ioPrism.observe(el));
+  } else {
+    document.querySelectorAll('.reveal, .mask-reveal').forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Living 8-strand Nebula ribbon canvas on /news index (exact landing aesthetic, 30fps mobile/TV optimized)
+  const canvas = document.getElementById('newsWorldCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+    const STRANDS = 8;
+    let lockedW = 0, lockedH = 0, cachedSpan = 0, cachedGrads = [], cachedWash = null;
+    let px = 0.5, py = 0.45;
+    if (!isCoarse) {
+      window.addEventListener('pointermove', (e) => {
+        px = e.clientX / Math.max(window.innerWidth, 1);
+        py = e.clientY / Math.max(window.innerHeight, 1);
+      }, { passive: true });
+    }
+
+    function fitNewsCanvas() {
+      const r = canvas.getBoundingClientRect();
+      const mw = Math.max(1, Math.round(r.width));
+      const mh = Math.max(1, Math.round(r.height));
+      if (!lockedW || !isCoarse || Math.abs(mw - lockedW) > 2) { lockedW = mw; lockedH = mh; }
+      const scale = isCoarse ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.5);
+      const cw = Math.max(1, Math.round(lockedW * scale));
+      const ch = Math.max(1, Math.round(lockedH * scale));
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw; canvas.height = ch;
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        cachedSpan = Math.min(lockedW * 0.62, 740);
+        cachedGrads = [];
+        for (let i = 0; i < STRANDS; i++) {
+          const f = i / (STRANDS - 1);
+          const a = 0.20 + Math.sin(f * Math.PI) * 0.34;
+          const rg = ctx.createLinearGradient(lockedW * 0.5 - cachedSpan, lockedH * 0.25, lockedW * 0.5 + cachedSpan, lockedH * 0.75);
+          rg.addColorStop(0, `rgba(192,143,177,${a})`);
+          rg.addColorStop(0.5, `rgba(142,122,185,${a + 0.08})`);
+          rg.addColorStop(1, `rgba(79,96,196,${a})`);
+          cachedGrads.push(rg);
+        }
+        const rad = Math.max(lockedW, lockedH) * 0.72;
+        cachedWash = ctx.createRadialGradient(lockedW * 0.32, lockedH * 0.34, 10, lockedW * 0.5, lockedH * 0.5, rad);
+        cachedWash.addColorStop(0, 'rgba(192,143,177,0.16)');
+        cachedWash.addColorStop(0.5, 'rgba(142,122,185,0.088)');
+        cachedWash.addColorStop(1, 'rgba(79,96,196,0)');
+      }
+    }
+
+    function drawRibbon(t) {
+      if (!lockedW) fitNewsCanvas();
+      const w = lockedW, h = lockedH;
+      if (!w || !h) return;
+      ctx.fillStyle = '#F4F2FA';
+      ctx.fillRect(0, 0, w, h);
+      if (cachedWash) { ctx.fillStyle = cachedWash; ctx.fillRect(0, 0, w, h); }
+
+      const cx = w * 0.5 + (isCoarse ? 0 : (px - 0.5) * 16);
+      const cy = h * 0.54 + (isCoarse ? 0 : (py - 0.5) * 10);
+      const span = cachedSpan || Math.min(w * 0.62, 740);
+      const baseAmp = Math.min(h * 0.24, 195);
+
+      ctx.save();
+      ctx.globalAlpha = 0.84;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < STRANDS; i++) {
+        const f = i / (STRANDS - 1);
+        const shift = (f - 0.5) * 96;
+        const phase = t * 0.00036 + f * 0.34;
+        ctx.beginPath();
+        for (let s = 0; s <= 28; s++) {
+          const u = s / 28;
+          const x = cx - span * 1.2 + u * span * 2.4;
+          const y = cy
+            + (u - 0.5) * h * 0.08
+            + Math.sin(u * Math.PI * 1.55 + phase) * baseAmp
+            + Math.cos(u * Math.PI * 0.9 - phase * 0.6) * (baseAmp * 0.22)
+            + shift * (0.45 + 0.55 * Math.sin(u * Math.PI * 1.3 + phase * 0.5));
+          if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = cachedGrads[i];
+        ctx.lineWidth = i === 4 ? 2.2 : 20;
+        ctx.stroke();
+        if (i === 4) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    let rafId = 0, lastDraw = 0;
+    const minInterval = isCoarse ? 33 : 0;
+    const tick = (t) => {
+      if (!document.hidden && (minInterval === 0 || t - lastDraw >= minInterval)) {
+        lastDraw = t;
+        drawRibbon(t);
+      }
+      if (!reduceMotion) rafId = requestAnimationFrame(tick);
+    };
+    window.addEventListener('resize', fitNewsCanvas, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      else if (!document.hidden && !reduceMotion && !rafId) rafId = requestAnimationFrame(tick);
+    });
+    fitNewsCanvas();
+    drawRibbon(0);
+    if (!reduceMotion) rafId = requestAnimationFrame(tick);
   }
 
   applyLang(lang);

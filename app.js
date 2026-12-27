@@ -42,7 +42,7 @@
 
       // Home Systems & Research Previews
       sys_title: 'En operación activa: Crea Imagen',
-      sys_read_press: 'Comunicado oficial →',
+      crea_alliance_link: 'Ver detalles de la alianza →',
       sys_open_view: 'Ver división Systems →',
       sc_sub: 'Academia de belleza y cosmetología · Operación activa',
       t_stu: 'Estudiantes',
@@ -75,7 +75,7 @@
       sv_case_kicker: 'Caso en producción activa',
       sv_case_title: 'Plataforma integral para Crea Imagen',
       sv_case_note: 'Arquitectura operativa diseñada a medida para integrar gestión académica, control interno de personal y seguimiento de insumos en una sola plataforma web segura.',
-      sv_news_kicker: 'Sala de prensa · Systems',
+      sv_news_kicker: 'Sala de prensa · Nebula',
       sv_news_title: 'Comunicados y anuncios',
       sv_news_all: 'Ver todos los comunicados →',
       snr_badge: 'Comunicado Oficial',
@@ -191,7 +191,7 @@
       mt_3: '<strong>Impact</strong> — We advance accessible, sustainable models to democratize enterprise software and multiply regional impact.',
 
       sys_title: 'Live in production: Crea Imagen',
-      sys_read_press: 'Official statement →',
+      crea_alliance_link: 'View partnership details →',
       sys_open_view: 'Open Systems division →',
       sc_sub: 'Beauty & cosmetology academy · Active operation',
       t_stu: 'Students',
@@ -223,7 +223,7 @@
       sv_case_kicker: 'Active production case study',
       sv_case_title: 'Integrated platform for Crea Imagen',
       sv_case_note: 'Custom operational architecture unifying academic lifecycle management, staff administration, and inventory tracking within one secure web platform.',
-      sv_news_kicker: 'Newsroom · Systems',
+      sv_news_kicker: 'Newsroom · Nebula',
       sv_news_title: 'Official statements & news',
       sv_news_all: 'View all statements →',
       snr_badge: 'Official Statement',
@@ -714,6 +714,7 @@
     if (ctxKey === 'manifesto') return i18n[lang].nav_manifesto;
     if (ctxKey === 'systems') return 'Systems';
     if (ctxKey === 'research') return 'Research';
+    if (ctxKey === 'news') return i18n[lang].nav_news;
     if (ctxKey === 'contact') return i18n[lang].nav_contact;
     return i18n[lang].nav_home;
   }
